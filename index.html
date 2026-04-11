@@ -101,20 +101,34 @@
       outline-offset: 3px;
     }
 
+    /* ── Global aurora canvas ── */
+    #global-aurora {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
     /* ── Sections ── */
     .section-light {
       background: #f8faf9;
       color: #0a140d;
+      position: relative;
     }
     .section-gray {
       background: #f1f5f2;
       color: #0a140d;
+      position: relative;
     }
+    /* Semi-transparent so the aurora shows through */
     .section-dark {
-      background: var(--surface);
+      background: rgba(15,26,18,0.60);
+      position: relative;
     }
     .section-darkest {
-      background: var(--dark);
+      background: rgba(8,14,11,0.70);
+      position: relative;
     }
 
     /* ── Cards ── */
@@ -434,6 +448,9 @@
   </style>
 </head>
 <body>
+
+<!-- Global aurora WebGL canvas — fixed behind all dark sections -->
+<canvas id="global-aurora"></canvas>
 
 <!-- ═══════════════════════════════════════════
      NAV
@@ -1495,7 +1512,7 @@
 <!-- ═══════════════════════════════════════════
      FOOTER
 ════════════════════════════════════════════ -->
-<footer style="background:#040907;border-top:1px solid rgba(65,168,95,0.08);padding:36px 24px;">
+<footer style="background:rgba(4,9,7,0.65);border-top:1px solid rgba(65,168,95,0.08);padding:36px 24px;position:relative;">
   <div style="max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
     <span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:-0.02em;">
       Без болка. Без граници.
@@ -1506,6 +1523,120 @@
   </div>
 </footer>
 
+
+<!-- ═══════════════════════════════════════════
+     GLOBAL AURORA — fixed WebGL background for dark sections
+════════════════════════════════════════════ -->
+<script>
+(function () {
+  const canvas = document.getElementById('global-aurora');
+  if (!canvas) return;
+
+  const gl = canvas.getContext('webgl2');
+  if (!gl) { canvas.remove(); return; }
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const vertSrc = `#version 300 es
+precision highp float;
+in vec4 position;
+void main(){gl_Position=position;}`;
+
+  const fragSrc = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+uniform float iTime;
+uniform vec2 iResolution;
+
+#define NUM_OCTAVES 3
+
+float rand(vec2 n){
+  return fract(sin(dot(n,vec2(12.9898,4.1414)))*43758.5453);
+}
+float noise(vec2 p){
+  vec2 ip=floor(p);
+  vec2 u=fract(p);
+  u=u*u*(3.0-2.0*u);
+  return (mix(mix(rand(ip),rand(ip+vec2(1,0)),u.x),
+              mix(rand(ip+vec2(0,1)),rand(ip+vec2(1,1)),u.x),u.y));
+}
+float fbm(vec2 x){
+  float v=0.0,a=0.3;
+  vec2 shift=vec2(100.0);
+  mat2 rot=mat2(cos(0.5),sin(0.5),-sin(0.5),cos(0.5));
+  for(int i=0;i<NUM_OCTAVES;++i){v+=a*noise(x);x=rot*x*2.0+shift;a*=0.4;}
+  return v;
+}
+
+void main(){
+  vec2 shake=vec2(sin(iTime*1.2)*0.005,cos(iTime*2.1)*0.005);
+  vec2 p=((gl_FragCoord.xy+shake*iResolution.xy)-iResolution.xy*0.5)
+         /iResolution.y*mat2(6.0,-4.0,4.0,6.0);
+  vec2 v;
+  vec4 o=vec4(0.0);
+  float f=2.0+fbm(p+vec2(iTime*5.0,0.0))*0.5;
+
+  for(float i=0.0;i<35.0;i++){
+    v = p + cos(i*i+(iTime+p.x*0.08)*0.025+i*vec2(13.0,11.0))*3.5
+          + vec2(sin(iTime*3.0+i)*0.003,cos(iTime*3.5-i)*0.003);
+    float tailNoise=fbm(v+vec2(iTime*0.5,i))*0.3*(1.0-(i/35.0));
+
+    /* Brand palette: green #41A85F ↔ blue #008FDE */
+    float blend=sin(i*0.18+iTime*0.22)*0.5+0.5;
+    vec4 col=vec4(
+      mix(0.0,   0.255, blend)*(0.5+0.5*sin(i*0.31+iTime*0.38)),
+      mix(0.561, 0.659, blend)*(0.5+0.5*cos(i*0.28+iTime*0.44)),
+      mix(0.871, 0.373, blend)*(0.5+0.5*sin(i*0.37+iTime*0.29)),
+      1.0
+    );
+
+    vec4 contrib=col*exp(sin(i*i+iTime*0.8))/length(max(v,vec2(v.x*f*0.015,v.y*1.5)));
+    o+=contrib*(1.0+tailNoise*0.8)*smoothstep(0.0,1.0,i/35.0)*0.6;
+  }
+
+  o=tanh(pow(o/100.0,vec4(1.6)));
+  fragColor=o*1.4;
+}`;
+
+  function mkShader(src, type) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, mkShader(vertSrc, gl.VERTEX_SHADER));
+  gl.attachShader(prog, mkShader(fragSrc, gl.FRAGMENT_SHADER));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'position');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uTime = gl.getUniformLocation(prog, 'iTime');
+  const uRes  = gl.getUniformLocation(prog, 'iResolution');
+  const t0    = performance.now();
+
+  (function loop() {
+    const t = (performance.now() - t0) / 1000;
+    gl.uniform1f(uTime, t);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
 
 <!-- ═══════════════════════════════════════════
      HERO SHADER — WebGL animated background
