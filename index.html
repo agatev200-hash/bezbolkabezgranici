@@ -1258,7 +1258,7 @@
           </div>
 
           <!-- Submit -->
-          <button type="button" onclick="submitOrder()"
+          <button type="button" class="co-submit-btn" onclick="submitOrder()"
             style="width:100%;padding:17px 24px;background:#41a85f;color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;transition:opacity 0.2s;"
             onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
             Завършете поръчката
@@ -1611,14 +1611,73 @@ function updateTotals() {
   document.getElementById('summary-total').textContent   = (sub + shipping).toFixed(2) + '€';
 }
 
-function submitOrder() {
+async function submitOrder() {
   const fields = ['co-name','co-email','co-phone','co-address','co-city'];
   const empty  = fields.some(id => !document.getElementById(id).value.trim());
   if (empty) {
     alert('Моля, попълнете всички полета.');
     return;
   }
-  window.location.href = 'thank-you.html';
+
+  const name    = document.getElementById('co-name').value.trim();
+  const email   = document.getElementById('co-email').value.trim();
+  const phone   = document.getElementById('co-phone').value.trim();
+  const address = document.getElementById('co-address').value.trim();
+  const city    = document.getElementById('co-city').value.trim();
+  const zip     = document.getElementById('co-zip').value.trim();
+
+  const deliveryLabel = shipping === CO.ECONT ? 'До офис на Еконт' : 'До адрес';
+  const sub   = CO.BOOK + (bump1 ? CO.BUMP1 : 0) + (bump2 ? CO.BUMP2 : 0);
+  const total = sub + shipping;
+
+  const orderSummary = `
+ПОРЪЧКА — Без болка. Без граници.
+=====================================
+КЛИЕНТ
+  Имена:   ${name}
+  Имейл:   ${email}
+  Телефон: ${phone}
+  Адрес:   ${address}, ${city}${zip ? ', ' + zip : ''}
+
+ПОРЪЧАНИ ПРОДУКТИ
+  ✓ Книга "Без болка. Без граници." — 14.90€
+${bump1 ? '  ✓ Бонус: Мобилизиращи упражнения (PDF) — 7.45€\n' : ''}${bump2 ? '  ✓ Бонус: Ръководство за сън — 5.90€\n' : ''}
+ДОСТАВКА
+  ${deliveryLabel} — ${shipping.toFixed(2)}€
+
+ОБЩА СУМА: ${total.toFixed(2)}€
+  `;
+
+  const btn = document.querySelector('.co-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Изпращане...';
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '06dd6e58-8329-4a77-8f83-abccdc5a2fcc',
+        subject: `Нова поръчка от ${name} — ${total.toFixed(2)}€`,
+        message: orderSummary,
+        from_name: 'Сайт Без болка. Без граници.',
+        replyto: email,
+      })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      window.location.href = 'thank-you.html';
+    } else {
+      alert('Грешка при изпращане. Моля опитайте отново.');
+      btn.disabled = false;
+      btn.textContent = 'Поръчай с наложен платеж';
+    }
+  } catch (e) {
+    alert('Грешка при изпращане. Проверете интернет връзката си.');
+    btn.disabled = false;
+    btn.textContent = 'Поръчай с наложен платеж';
+  }
 }
 </script>
 
