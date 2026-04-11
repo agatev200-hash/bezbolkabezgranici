@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Благодаря за поръчката! — Без болка. Без граници.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --dark:    #080e0b;
+      --surface: #0f1a13;
+      --green:   #41a85f;
+      --border:  rgba(65,168,95,0.15);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8faf9;
+      color: #0a140d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Nav */
+    nav {
+      background: var(--dark);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid #e5ede8;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.08);
+      padding: 64px 56px;
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Icon */
+    .icon-wrap {
+      width: 80px;
+      height: 80px;
+      background: rgba(65,168,95,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 900;
+      color: #0a140d;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 1.0625rem;
+      color: #3a5a42;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .note {
+      font-size: 0.9375rem;
+      color: #5a7a62;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+      margin: 0 auto 32px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 12px;
+      transition: opacity 0.2s;
+    }
+    .btn-back:hover { opacity: 0.88; }
+
+    @media (max-width: 600px) {
+      .card { padding: 48px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Без болка. Без граници.</a>
+  </div>
+</nav>
+
+<main>
+  <div class="card">
+
+    <div class="icon-wrap">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#41a85f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </div>
+
+    <h1>Благодаря за вашата поръчка!</h1>
+
+    <div class="divider"></div>
+
+    <p class="subtitle">Вашата поръчка е потвърдена и ще бъде изпратена скоро!</p>
+    <p class="note">Ще получите дигиталните бонуси до 24 часа, след вземането на вашата пратка!</p>
+
+    <a href="index.html" class="btn-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Обратно към сайта
+    </a>
+
+  </div>
+</main>
+
+</body>
+</html>

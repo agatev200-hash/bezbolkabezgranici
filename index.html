@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Без болка. Без граници. — Книга с упражнения за дискова херния</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --green:      #41A85F;
+      --green-dark: #2d7a44;
+      --green-glow: rgba(65,168,95,0.18);
+      --blue:       #008FDE;
+      --blue-glow:  rgba(0,143,222,0.12);
+      --dark:       #080e0b;
+      --surface:    #0f1a12;
+      --elevated:   #162019;
+      --border:     rgba(65,168,95,0.15);
+      --text-muted: rgba(255,255,255,0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* ── SVG grain texture ── */
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      padding: 16px 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.18s ease,
+                  background 0.18s ease;
+      box-shadow: 0 4px 24px rgba(65,168,95,0.35), 0 1px 4px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 2;
+    }
+    .btn-primary:hover {
+      background: #4dc06e;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(65,168,95,0.5), 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow: 0 2px 12px rgba(65,168,95,0.3);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* ── Sections ── */
+    .section-light {
+      background: #f8faf9;
+      color: #0a140d;
+    }
+    .section-gray {
+      background: #f1f5f2;
+      color: #0a140d;
+    }
+    .section-dark {
+      background: var(--surface);
+    }
+    .section-darkest {
+      background: var(--dark);
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(65,168,95,0.08), 0 1px 4px rgba(0,0,0,0.3);
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(65,168,95,0.15), 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* ── Icon circle ── */
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(65,168,95,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(65,168,95,0.2);
+    }
+
+    /* ── Step number ── */
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(65,168,95,0.4);
+    }
+
+    /* ── Testimonial ── */
+    .testimonial-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.2s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(65,168,95,0.12), 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* ── Nav ── */
+    nav a {
+      transition: color 0.15s ease, opacity 0.15s ease;
+    }
+    nav a:hover { opacity: 0.75; }
+    nav a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 4px; }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Pain point icon ── */
+    .pain-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(65,168,95,0.12);
+    }
+
+    /* ── Floating particles ── */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0)   translateX(0)   scale(1);   opacity: 0; }
+      10%  { opacity: 1; }
+      85%  { opacity: 0.6; }
+      100% { transform: translateY(-85vh) translateX(var(--drift)) scale(0.6); opacity: 0; }
+    }
+
+    /* ── FAQ Accordion ── */
+    .faq-item {
+      border: 1px solid rgba(65,168,95,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .faq-item[open] {
+      box-shadow: 0 4px 24px rgba(65,168,95,0.12);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 28px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: #0a140d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--green);
+      flex-shrink: 0;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      padding: 0 28px 24px;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: #4a5a4e;
+      border-top: 1px solid rgba(65,168,95,0.08);
+      padding-top: 16px;
+    }
+    /* ── Checkout ── */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+      align-items: start;
+    }
+    .co-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #d4e2d8;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      color: #0a140d;
+      background: #fafcfb;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .co-input:focus { border-color: #41a85f; }
+    .co-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e5ede8;
+      padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .co-section-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0a140d;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .co-divider-green {
+      width: 40px;
+      height: 2px;
+      background: #41a85f;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .co-radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border: 1.5px solid #d4e2d8;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fafcfb;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .co-radio-option.active {
+      border-color: #41a85f;
+      background: rgba(65,168,95,0.04);
+    }
+    .co-radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #c0d4c8;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .co-radio-dot.active {
+      background: #0a140d;
+      border-color: #0a140d;
+    }
+    .co-radio-dot .dot-inner {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: transparent;
+      transition: background 0.2s;
+    }
+    .co-radio-dot.active .dot-inner { background: #fff; }
+    .bump-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: 1.5px solid #0a140d;
+      border-radius: 999px;
+      background: #fff;
+      color: #0a140d;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .bump-btn.added {
+      background: #41a85f;
+      color: #fff;
+      border-color: #41a85f;
+    }
+    @media (max-width: 860px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .checkout-grid > div:last-child {
+        position: static !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,14,11,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 24px;">
+  <div style="max-width:1160px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="font-family:'Playfair Display',serif;font-size:1.125rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">
+      Без болка. Без граници.
+    </span>
+    <a href="#checkout" class="btn-primary" style="padding:10px 24px;font-size:0.9375rem;">
+      Вземи книгата
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO — centered layout
+════════════════════════════════════════════ -->
+<section class="grain" style="position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 24px 96px;overflow:hidden;background:var(--dark);">
+
+  <!-- Animated WebGL shader background -->
+  <canvas id="hero-shader" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block;"></canvas>
+
+  <!-- Floating particles -->
+  <div style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;">
+    <!-- green particles -->
+    <div class="particle" style="left:8%;bottom:5%;width:4px;height:4px;background:rgba(65,168,95,0.7);box-shadow:0 0 8px rgba(65,168,95,0.9);--drift:18px;animation-duration:9s;animation-delay:0s;"></div>
+    <div class="particle" style="left:17%;bottom:10%;width:3px;height:3px;background:rgba(65,168,95,0.5);box-shadow:0 0 6px rgba(65,168,95,0.7);--drift:-12px;animation-duration:12s;animation-delay:2.5s;"></div>
+    <div class="particle" style="left:28%;bottom:3%;width:5px;height:5px;background:rgba(65,168,95,0.6);box-shadow:0 0 10px rgba(65,168,95,0.8);--drift:22px;animation-duration:10s;animation-delay:1s;"></div>
+    <div class="particle" style="left:42%;bottom:8%;width:3px;height:3px;background:rgba(65,168,95,0.4);box-shadow:0 0 6px rgba(65,168,95,0.6);--drift:-8px;animation-duration:14s;animation-delay:4s;"></div>
+    <div class="particle" style="left:55%;bottom:2%;width:4px;height:4px;background:rgba(65,168,95,0.65);box-shadow:0 0 8px rgba(65,168,95,0.85);--drift:14px;animation-duration:11s;animation-delay:0.5s;"></div>
+    <div class="particle" style="left:68%;bottom:12%;width:3px;height:3px;background:rgba(65,168,95,0.5);box-shadow:0 0 6px rgba(65,168,95,0.7);--drift:-20px;animation-duration:13s;animation-delay:3s;"></div>
+    <div class="particle" style="left:80%;bottom:5%;width:4px;height:4px;background:rgba(65,168,95,0.55);box-shadow:0 0 8px rgba(65,168,95,0.75);--drift:10px;animation-duration:8s;animation-delay:1.8s;"></div>
+    <div class="particle" style="left:91%;bottom:8%;width:3px;height:3px;background:rgba(65,168,95,0.45);box-shadow:0 0 6px rgba(65,168,95,0.65);--drift:-16px;animation-duration:15s;animation-delay:5s;"></div>
+    <!-- blue particles -->
+    <div class="particle" style="left:12%;bottom:15%;width:3px;height:3px;background:rgba(0,143,222,0.6);box-shadow:0 0 8px rgba(0,143,222,0.85);--drift:16px;animation-duration:11s;animation-delay:1.2s;"></div>
+    <div class="particle" style="left:24%;bottom:6%;width:4px;height:4px;background:rgba(0,143,222,0.45);box-shadow:0 0 7px rgba(0,143,222,0.7);--drift:-10px;animation-duration:13s;animation-delay:3.5s;"></div>
+    <div class="particle" style="left:38%;bottom:18%;width:3px;height:3px;background:rgba(0,143,222,0.55);box-shadow:0 0 6px rgba(0,143,222,0.8);--drift:20px;animation-duration:9s;animation-delay:0.7s;"></div>
+    <div class="particle" style="left:61%;bottom:9%;width:5px;height:5px;background:rgba(0,143,222,0.4);box-shadow:0 0 10px rgba(0,143,222,0.65);--drift:-14px;animation-duration:12s;animation-delay:2s;"></div>
+    <div class="particle" style="left:74%;bottom:3%;width:3px;height:3px;background:rgba(0,143,222,0.6);box-shadow:0 0 7px rgba(0,143,222,0.85);--drift:18px;animation-duration:10s;animation-delay:4.5s;"></div>
+    <div class="particle" style="left:85%;bottom:14%;width:4px;height:4px;background:rgba(0,143,222,0.5);box-shadow:0 0 8px rgba(0,143,222,0.75);--drift:-8px;animation-duration:14s;animation-delay:1.5s;"></div>
+    <div class="particle" style="left:47%;bottom:20%;width:3px;height:3px;background:rgba(0,143,222,0.45);box-shadow:0 0 6px rgba(0,143,222,0.7);--drift:12px;animation-duration:16s;animation-delay:6s;"></div>
+  </div>
+
+  <div style="position:relative;z-index:2;max-width:1160px;margin:0 auto;width:100%;text-align:center;">
+
+    <!-- Badge pill -->
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(65,168,95,0.12);border:1px solid rgba(65,168,95,0.25);border-radius:999px;padding:6px 18px;margin-bottom:28px;">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 8px rgba(65,168,95,0.8);"></span>
+      <span style="font-size:0.8125rem;font-weight:500;color:var(--green);letter-spacing:0.05em;text-transform:uppercase;">Естественото решение</span>
+    </div>
+
+    <!-- Main headline -->
+    <h1 style="font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:1.0;margin-bottom:20px;color:#fff;">
+      Без болка.<br/>
+      <span style="color:var(--green);">Без граници.</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p style="font-size:1.125rem;line-height:1.7;color:var(--text-muted);max-width:560px;margin:0 auto 60px;">
+      Естественият път към движение без болка — практическо ръководство с упражнения за хора с дискова херния.
+    </p>
+
+    <!-- Three-column: benefits | book | benefits -->
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;margin-bottom:56px;">
+
+      <!-- Left benefits (2 cards) -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <div style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(65,168,95,0.14);border-radius:12px;padding:20px;">
+          <div style="width:46px;height:46px;border-radius:50%;border:2px solid rgba(65,168,95,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(65,168,95,0.08);box-shadow:0 0 18px rgba(65,168,95,0.15);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.9375rem;font-weight:700;color:#fff;margin-bottom:5px;">Метода на Активните Зони</div>
+            <div style="font-size:0.8125rem;color:var(--text-muted);line-height:1.5;">Насочва директно към засегнатата зона — не маскира болката, а я лекува</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(65,168,95,0.14);border-radius:12px;padding:20px;">
+          <div style="width:46px;height:46px;border-radius:50%;border:2px solid rgba(65,168,95,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(65,168,95,0.08);box-shadow:0 0 18px rgba(65,168,95,0.15);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.9375rem;font-weight:700;color:#fff;margin-bottom:5px;">Без операция и лекарства</div>
+            <div style="font-size:0.8125rem;color:var(--text-muted);line-height:1.5;">Естествен подход, без скалпел и без странични ефекти</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Center: Book cover -->
+      <div style="flex-shrink:0;position:relative;">
+        <div style="position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,rgba(65,168,95,0.22) 0%,transparent 68%);pointer-events:none;z-index:0;"></div>
+        <div style="position:relative;width:400px;">
+          <div style="position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:280px;height:36px;background:rgba(0,0,0,0.5);filter:blur(28px);border-radius:50%;z-index:0;"></div>
+          <img
+            src="brand_assets/%D0%9A%D0%BE%D1%80%D0%B8%D1%86%D0%B0.png"
+            alt="Без болка, Без граници — корица"
+            style="display:block;width:400px;height:auto;position:relative;z-index:1;
+                   -webkit-mask-image: radial-gradient(ellipse 60% 72% at 50% 50%, black 35%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,0.25) 75%, transparent 100%);
+                   mask-image: radial-gradient(ellipse 60% 72% at 50% 50%, black 35%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,0.25) 75%, transparent 100%);
+                   filter: drop-shadow(0 20px 40px rgba(0,0,0,0.65)) drop-shadow(0 4px 16px rgba(65,168,95,0.28));"
+          />
+        </div>
+      </div>
+
+      <!-- Right benefits (2 cards) -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <div style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(65,168,95,0.14);border-radius:12px;padding:20px;">
+          <div style="width:46px;height:46px;border-radius:50%;border:2px solid rgba(0,143,222,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,143,222,0.08);box-shadow:0 0 18px rgba(0,143,222,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.9375rem;font-weight:700;color:#fff;margin-bottom:5px;">40+ упражнения стъпка по стъпка</div>
+            <div style="font-size:0.8125rem;color:var(--text-muted);line-height:1.5;">Ясни инструкции — за телефон, таблет или разпечатано</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(65,168,95,0.14);border-radius:12px;padding:20px;">
+          <div style="width:46px;height:46px;border-radius:50%;border:2px solid rgba(0,143,222,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,143,222,0.08);box-shadow:0 0 18px rgba(0,143,222,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.9375rem;font-weight:700;color:#fff;margin-bottom:5px;">В домашни условия, 15 мин./ден</div>
+            <div style="font-size:0.8125rem;color:var(--text-muted);line-height:1.5;">Без фитнес, без уреди — само пространство и воля</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <a href="#checkout" class="btn-primary" style="font-size:1.125rem;padding:18px 52px;margin-bottom:36px;display:inline-flex;">
+      Вземи книгата сега
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+
+    <!-- Trust badges row -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:8px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span style="font-size:0.875rem;color:var(--text-muted);">Практически упражнения</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span style="font-size:0.875rem;color:var(--text-muted);">Без лекарства</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span style="font-size:0.875rem;color:var(--text-muted);">Незабавен достъп</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.35;">
+    <span style="font-size:0.6875rem;letter-spacing:0.12em;text-transform:uppercase;color:#fff;">Разгледай</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PROBLEM — За кого е тази книга
+════════════════════════════════════════════ -->
+<section class="section-light" style="padding:96px 24px;" id="for-whom">
+  <div style="max-width:1160px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:64px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.1);color:var(--green-dark);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.2);">
+        За кого е тази книга
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#0a140d;margin-bottom:20px;line-height:1.1;">
+        Ако се разпознаваш тук,<br/>тази книга е за теб
+      </h2>
+      <p style="font-size:1.0625rem;line-height:1.7;color:#4a5a4e;max-width:540px;margin:0 auto;">
+        Дисковата херния не е присъда. Хиляди хора са намерили облекчение без операция — само с правилните упражнения.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;">
+
+      <!-- Pain 1 -->
+      <div style="text-align:center;padding:40px 32px;">
+        <div class="pain-icon" style="background:rgba(65,168,95,0.1);margin:0 auto 20px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+            <line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.3125rem;font-weight:700;color:#0a140d;margin-bottom:12px;">Поставена диагноза дискова херния</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          Лекарят ти е казал „херния" и не знаеш какво следва. Болката е там, но операцията изглежда страшна.
+        </p>
+      </div>
+
+      <!-- Pain 2 -->
+      <div style="text-align:center;padding:40px 32px;border-left:1px solid rgba(65,168,95,0.12);border-right:1px solid rgba(65,168,95,0.12);">
+        <div class="pain-icon" style="background:rgba(0,143,222,0.1);margin:0 auto 20px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#008FDE" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.3125rem;font-weight:700;color:#0a140d;margin-bottom:12px;">Хронична болка в гърба или кръста</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          Болката не те напуска с месеци. Таблетките помагат временно, но не лекуват причината.
+        </p>
+      </div>
+
+      <!-- Pain 3 -->
+      <div style="text-align:center;padding:40px 32px;">
+        <div class="pain-icon" style="background:rgba(65,168,95,0.1);margin:0 auto 20px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.3125rem;font-weight:700;color:#0a140d;margin-bottom:12px;">Искаш естествено решение</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          Уморен си от лекарства и искаш да се справиш по естествен начин — с движение, без страничен ефект.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TRUTH — ИСТИНАТА Е ЧЕ...
+════════════════════════════════════════════ -->
+<section class="section-dark grain" style="padding:96px 24px;" id="truth">
+  <div style="max-width:840px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.12);color:var(--green);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.25);">
+        Реалността
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.1;">
+        Истината е, че...
+      </h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(65,168,95,0.15);border-radius:16px;padding:32px;">
+        <p style="font-size:1.0625rem;line-height:1.8;color:rgba(255,255,255,0.8);">
+          Повечето хора не започват да се интересуват от здравословното си състояние докато то не се влоши. Дисковата херния е сред най-честите причини за болка в кръста или гърба и неврологична симптоматика в крайниците.
+        </p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(65,168,95,0.15);border-radius:16px;padding:32px;">
+        <p style="font-size:1.0625rem;line-height:1.8;color:rgba(255,255,255,0.8);">
+          В днешно време технологиите, социалните мрежи и заседналият начин на живот доминират в ежедневието ни. За много хора това не е проблем, който идва и си отива за една седмица — това е проблем, който може да присъства <strong style="color:#fff;">с месеци и дори с години</strong> без да усетиш комфорт.
+        </p>
+      </div>
+
+      <div style="background:rgba(65,168,95,0.06);border:1px solid rgba(65,168,95,0.2);border-radius:16px;padding:32px;">
+        <p style="font-size:1rem;font-weight:700;color:var(--green);margin-bottom:20px;letter-spacing:0.01em;text-align:center;">Фактори, които усилват проблема:</p>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:540px;margin:0 auto;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.9375rem;color:rgba(255,255,255,0.75);">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 8px rgba(65,168,95,0.7);"></span>Стрес
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.9375rem;color:rgba(255,255,255,0.75);">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 8px rgba(65,168,95,0.7);"></span>Липса на физическа активност
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.9375rem;color:rgba(255,255,255,0.75);">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 8px rgba(65,168,95,0.7);"></span>Неправилно хранене
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.9375rem;color:rgba(255,255,255,0.75);">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 8px rgba(65,168,95,0.7);"></span>Некачествен сън
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.1;text-align:center;margin-bottom:24px;">
+        НО ВИНАТА НЕ Е ТВОЯ
+      </h2>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px;">
+        <p style="font-size:1.0625rem;line-height:1.8;color:rgba(255,255,255,0.8);">
+          Медицинските специалисти често избират бързите решения пред дългосрочните лечения. Лекарствата водят до зависимости и не решават корена на проблема. Почивката дава само краткотрайно облекчение — докато не се върнем отново към натовареното ежедневие.
+        </p>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:44px;">
+      <a href="#checkout" class="btn-primary" style="font-size:1.0625rem;padding:16px 44px;">
+        Вземи книгата сега
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <p style="margin-top:14px;font-size:0.875rem;color:rgba(255,255,255,0.35);">🛡 60-дневна гаранция за връщане на парите</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SOLUTION — Какво ще получиш
+════════════════════════════════════════════ -->
+<section class="section-light" style="padding:96px 24px;" id="benefits">
+  <div style="max-width:1160px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:64px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.12);color:var(--green);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.2);">
+        Какво ще получиш
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#0a140d;margin-bottom:20px;line-height:1.1;">
+        Всичко, от което се нуждаеш,<br/>за да се върнеш към нормален живот
+      </h2>
+      <p style="font-size:1.0625rem;line-height:1.7;color:#4a5a4e;max-width:520px;margin:0 auto;">
+        Практично ръководство — без излишна теория, само движения, които дават резултат.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+
+      <div class="card" style="background:#fff;border-color:rgba(65,168,95,0.15);box-shadow:0 4px 24px rgba(65,168,95,0.08),0 1px 4px rgba(0,0,0,0.06);">
+        <div class="icon-circle" style="margin-bottom:20px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3 style="font-size:1.125rem;font-weight:700;color:#0a140d;margin-bottom:10px;letter-spacing:-0.02em;">Упражнения стъпка по стъпка</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          Ясни инструкции с визуални описания. Знаеш точно какво да правиш и как да го правиш безопасно.
+        </p>
+      </div>
+
+      <div class="card" style="background:#fff;border-color:rgba(65,168,95,0.15);box-shadow:0 4px 24px rgba(65,168,95,0.08),0 1px 4px rgba(0,0,0,0.06);">
+        <div class="icon-circle" style="margin-bottom:20px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 style="font-size:1.125rem;font-weight:700;color:#0a140d;margin-bottom:10px;letter-spacing:-0.02em;">40+ упражнения</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          Структуриран план, който постепенно изгражда сила и намалява болката. Без претоварване, без риск.
+        </p>
+      </div>
+
+      <div class="card" style="background:#fff;border-color:rgba(65,168,95,0.15);box-shadow:0 4px 24px rgba(65,168,95,0.08),0 1px 4px rgba(0,0,0,0.06);">
+        <div class="icon-circle" style="margin-bottom:20px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 style="font-size:1.125rem;font-weight:700;color:#0a140d;margin-bottom:10px;letter-spacing:-0.02em;">Движения за всяко ниво</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          От пълен покой до активно движение — намери подходящото за теб ниво и напредвай без страх.
+        </p>
+      </div>
+
+      <div class="card" style="background:#fff;border-color:rgba(65,168,95,0.15);box-shadow:0 4px 24px rgba(65,168,95,0.08),0 1px 4px rgba(0,0,0,0.06);">
+        <div class="icon-circle" style="margin-bottom:20px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="font-size:1.125rem;font-weight:700;color:#0a140d;margin-bottom:10px;letter-spacing:-0.02em;">Какво да избягваш</h3>
+        <p style="font-size:0.9375rem;line-height:1.7;color:#4a5a4e;">
+          Ясен списък с движения и навици, които влошават хернията. Защити се, преди да е станало по-лошо.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════ -->
+<section class="section-dark" style="padding:96px 24px;" id="how">
+  <div style="max-width:800px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:64px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.12);color:var(--green);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.25);">
+        Как работи
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.1;">
+        Три прости стъпки
+      </h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0;">
+
+      <!-- Step 1 -->
+      <div style="display:flex;gap:32px;align-items:flex-start;padding-bottom:48px;position:relative;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="step-num">1</div>
+          <div style="width:2px;flex:1;background:linear-gradient(to bottom,rgba(65,168,95,0.5),rgba(65,168,95,0.1));margin-top:12px;min-height:48px;"></div>
+        </div>
+        <div style="padding-top:8px;">
+          <h3 style="font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Вземи книгата</h3>
+          <p style="font-size:0.9375rem;line-height:1.7;color:rgba(255,255,255,0.65);">
+            Получи незабавен достъп до пълното ръководство. Можеш да я четеш на телефона, таблета или да я разпечаташ.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="display:flex;gap:32px;align-items:flex-start;padding-bottom:48px;position:relative;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="step-num">2</div>
+          <div style="width:2px;flex:1;background:linear-gradient(to bottom,rgba(65,168,95,0.5),rgba(65,168,95,0.1));margin-top:12px;min-height:48px;"></div>
+        </div>
+        <div style="padding-top:8px;">
+          <h3 style="font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Следвай упражненията</h3>
+          <p style="font-size:0.9375rem;line-height:1.7;color:rgba(255,255,255,0.65);">
+            Започни с упражненията за твоето ниво. 15–20 минути на ден са достатъчни, за да усетиш разлика.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="display:flex;gap:32px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="step-num" style="background:var(--green);box-shadow:0 4px 16px rgba(65,168,95,0.5);">3</div>
+        </div>
+        <div style="padding-top:8px;">
+          <h3 style="font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Живей без болка</h3>
+          <p style="font-size:0.9375rem;line-height:1.7;color:rgba(255,255,255,0.65);">
+            Върни се към ежедневието без страх. Ходи, играй, движи се свободно — точно така, както преди.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════════════════════════════════════
+     BONUSES
+════════════════════════════════════════════ -->
+<section class="section-light" style="padding:96px 24px;" id="bonuses">
+  <div style="max-width:1000px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.1);color:var(--green-dark);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.2);">
+        Само при поръчка
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#0a140d;margin-bottom:16px;line-height:1.1;">
+        Получаваш и <span style="color:var(--green-dark);">2 безплатни бонуса</span>
+      </h2>
+      <p style="font-size:1rem;line-height:1.7;color:#4a5a4e;max-width:480px;margin:0 auto;">
+        Специално подбрани допълнения, за да ускориш възстановяването и да постигнеш по-пълноценни резултати.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px;">
+
+      <!-- Bonus 1 -->
+      <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;">
+        <div style="display:flex;gap:0;align-items:stretch;">
+          <div style="width:180px;flex-shrink:0;background:linear-gradient(145deg,#f5f0eb,#ede8e0);display:flex;align-items:center;justify-content:center;padding:20px 12px;">
+            <img src="brand_assets/%D0%91%D0%BE%D0%BD%D1%83%D1%81%20%231.webp" alt="Бонус 1 — 15+ упражнения за мобилност" style="width:140px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.15));" />
+          </div>
+          <div style="padding:28px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(65,168,95,0.1);color:var(--green-dark);font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px;width:fit-content;border:1px solid rgba(65,168,95,0.2);">
+              Бонус #1 · Безплатно
+            </div>
+            <h3 style="font-size:1.125rem;font-weight:700;color:#0a140d;margin-bottom:10px;line-height:1.25;letter-spacing:-0.02em;">
+              15+ упражнения за мобилност
+            </h3>
+            <p style="font-size:0.875rem;line-height:1.65;color:#4a5a4e;margin-bottom:14px;">
+              Специална колекция от упражнения, която подобрява мобилността на гръбнака и намалява сковаността след дълго седене или покой.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:#2a3a2e;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Подходящи за всяко ниво
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:#2a3a2e;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                10–15 мин. на ден
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:#2a3a2e;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Без специално оборудване
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonus 2 -->
+      <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;">
+        <div style="display:flex;gap:0;align-items:stretch;">
+          <div style="width:180px;flex-shrink:0;background:linear-gradient(145deg,#0f1e14,#1a2e1e);display:flex;align-items:center;justify-content:center;padding:20px 12px;">
+            <img src="brand_assets/%D0%91%D0%BE%D0%BD%D1%83%D1%81%20%232.webp" alt="Бонус 2 — 20+ упражнения за корема и гръбначния стълб" style="width:140px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.4));" />
+          </div>
+          <div style="padding:28px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,143,222,0.09);color:#006ba8;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px;width:fit-content;border:1px solid rgba(0,143,222,0.18);">
+              Бонус #2 · Безплатно
+            </div>
+            <h3 style="font-size:1.125rem;font-weight:700;color:#0a140d;margin-bottom:10px;line-height:1.25;letter-spacing:-0.02em;">
+              20+ упражнения за корема и гръбначния стълб
+            </h3>
+            <p style="font-size:0.875rem;line-height:1.65;color:#4a5a4e;margin-bottom:14px;">
+              Домашна програма за укрепване на дълбоките мускули, които поддържат гръбнака — ключов фактор за трайно облекчение.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:#2a3a2e;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                В домашни условия
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:#2a3a2e;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Укрепва корема и гърба
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:#2a3a2e;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Предотвратява рецидиви
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Value bar -->
+    <div style="margin-top:40px;background:rgba(65,168,95,0.07);border:1px solid rgba(65,168,95,0.2);border-radius:12px;padding:20px 32px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;">
+      <span style="font-size:0.9375rem;color:#4a5a4e;">Обща стойност на бонусите:</span>
+      <span style="font-size:1.25rem;font-weight:700;color:rgba(0,0,0,0.3);text-decoration:line-through;">20 €</span>
+      <span style="font-size:1.25rem;font-weight:700;color:var(--green-dark);">→ Твои БЕЗПЛАТНО</span>
+      <span style="font-size:0.875rem;color:#4a5a4e;">при всяка поръчка на книгата</span>
+    </div>
+
+    <!-- CTA under bonuses -->
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#checkout" class="btn-primary" style="font-size:1.0625rem;padding:16px 44px;">
+        Вземи книгата сега
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TWO CHOICES
+════════════════════════════════════════════ -->
+<section class="section-dark" style="padding:96px 24px;" id="choices">
+  <div style="max-width:900px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;">
+        И ето какво следва...
+      </h2>
+      <p style="font-size:1.125rem;color:var(--text-muted);">Сега имаш <strong style="color:var(--green);">2 възможности</strong></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+      <!-- Choice 1 — Bad path -->
+      <div style="background:rgba(220,50,50,0.04);border:1px solid rgba(220,50,50,0.18);border-radius:20px;padding:36px 32px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(220,50,50,0.1);border:2px solid rgba(220,50,50,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e05555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <h3 style="font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:16px;letter-spacing:-0.02em;">Първата</h3>
+        <p style="font-size:0.9375rem;line-height:1.8;color:rgba(255,255,255,0.6);">
+          Да приемеш информацията, която прочете и да <strong style="color:rgba(255,255,255,0.85);">не правиш нищо</strong>. С годините проблемът ще стане хроничен и болката нетърпима, ще имаш все по-малко и по-малко енергия и все повече и повече безсънни нощи.
+        </p>
+      </div>
+
+      <!-- Choice 2 — Good path -->
+      <div style="background:rgba(65,168,95,0.07);border:2px solid rgba(65,168,95,0.3);border-radius:20px;padding:36px 32px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(65,168,95,0.12) 0%,transparent 70%);pointer-events:none;"></div>
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(65,168,95,0.15);border:2px solid rgba(65,168,95,0.4);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 style="font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:16px;letter-spacing:-0.02em;">Втората</h3>
+        <p style="font-size:0.9375rem;line-height:1.8;color:rgba(255,255,255,0.75);">
+          Да предприемеш действия <strong style="color:var(--green);">СЕГА</strong>, да поемеш контрол над себе си и да решиш проблема преди да е станало прекалено късно. А единственият начин да постигнеш това е като приложиш нещата научени от <strong style="color:#fff;">КНИГАТА</strong>.
+        </p>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#checkout" class="btn-primary" style="font-size:1.125rem;padding:18px 52px;">
+        Поеми контрол сега
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <p style="margin-top:16px;font-size:0.875rem;color:rgba(255,255,255,0.35);">🛡 60-дневна гаранция за връщане на парите</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PRICING
+════════════════════════════════════════════ -->
+<section class="section-dark" style="padding:96px 24px;" id="pricing">
+  <div style="max-width:720px;margin:0 auto;text-align:center;">
+
+    <div style="display:inline-block;background:rgba(65,168,95,0.12);color:var(--green);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:20px;border:1px solid rgba(65,168,95,0.25);">
+      Пълен пакет
+    </div>
+
+    <h2 style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:900;color:#fff;margin-bottom:8px;line-height:1.1;">
+      Ето какво получаваш
+    </h2>
+
+    <!-- Visual items grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:32px;margin-top:52px;margin-bottom:48px;">
+
+      <!-- Book -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="display:flex;justify-content:center;align-items:flex-end;min-height:190px;width:100%;">
+          <img src="brand_assets/%D0%9A%D0%BE%D1%80%D0%B8%D1%86%D0%B0.png" alt="Книга — Без болка. Без граници."
+               style="max-height:190px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.18));" />
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6875rem;font-weight:700;color:var(--green);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Основна книга</div>
+          <p style="font-size:0.9rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:5px;">„Без болка. Без граници."</p>
+          <p style="font-size:0.8125rem;color:rgba(255,255,255,0.6);line-height:1.55;">40+ упражнения стъпка по стъпка за дискова херния</p>
+        </div>
+      </div>
+
+      <!-- Bonus 1 -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="display:flex;justify-content:center;align-items:flex-end;min-height:190px;width:100%;">
+          <img src="brand_assets/%D0%91%D0%BE%D0%BD%D1%83%D1%81%20%231.webp" alt="Бонус #1"
+               style="max-height:190px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.18));" />
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6875rem;font-weight:700;color:var(--green);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Бонус #1 · Безплатно</div>
+          <p style="font-size:0.9rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:5px;">15+ упражнения за мобилност</p>
+          <p style="font-size:0.8125rem;color:rgba(255,255,255,0.6);line-height:1.55;">Подобрява гъвкавостта и намалява сковаността след покой</p>
+        </div>
+      </div>
+
+      <!-- Bonus 2 -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="display:flex;justify-content:center;align-items:flex-end;min-height:190px;width:100%;">
+          <img src="brand_assets/%D0%91%D0%BE%D0%BD%D1%83%D1%81%20%232.webp" alt="Бонус #2"
+               style="max-height:190px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.18));" />
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6875rem;font-weight:700;color:var(--green);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Бонус #2 · Безплатно</div>
+          <p style="font-size:0.9rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:5px;">20+ упражнения за корема и гърба</p>
+          <p style="font-size:0.8125rem;color:rgba(255,255,255,0.6);line-height:1.55;">Укрепва мускулите, поддържащи гръбначния стълб</p>
+        </div>
+      </div>
+
+      <!-- Guarantee -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="display:flex;justify-content:center;align-items:flex-end;min-height:190px;width:100%;">
+          <img src="brand_assets/guarantee.webp" alt="60-дневна гаранция"
+               style="max-height:190px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.14));" />
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6875rem;font-weight:700;color:var(--green);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Нулев риск</div>
+          <p style="font-size:0.9rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:5px;">60-дневна гаранция</p>
+          <p style="font-size:0.8125rem;color:rgba(255,255,255,0.6);line-height:1.55;">Не доволен? Връщаме парите без въпроси и условия</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Price card -->
+    <div style="background:#fff;border-radius:20px;border:2px solid rgba(65,168,95,0.25);box-shadow:0 8px 48px rgba(65,168,95,0.1),0 2px 8px rgba(0,0,0,0.06);padding:36px 40px;margin-bottom:24px;">
+
+      <p style="font-size:0.8125rem;font-weight:700;color:#9ab0a0;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;">Само сега за:</p>
+
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:1rem;color:#9ab0a0;text-decoration:line-through;">49.90 €</span>
+        <span style="font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:#0a140d;line-height:1;letter-spacing:-0.03em;">14.90 €</span>
+      </div>
+      <p style="font-size:0.875rem;color:#7a9a80;margin-bottom:24px;">(Спестяваш 35.00 €)</p>
+      <a href="#checkout" class="btn-primary" style="width:100%;justify-content:center;font-size:1.0625rem;padding:17px 32px;">
+        Вземи книгата сега
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.875rem;color:rgba(255,255,255,0.45);">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Сигурно плащане · 60 дни гаранция · Незабавен достъп
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CHECKOUT
+════════════════════════════════════════════ -->
+<section class="section-light" style="padding:80px 24px;" id="checkout">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:48px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.1);color:#41a85f;font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.2);">
+        Последна стъпка
+      </div>
+      <h2 style="font-size:clamp(1.75rem,4vw,2.25rem);font-weight:900;color:#0a140d;line-height:1.1;margin-bottom:0;">
+        Завърши поръчката си
+      </h2>
+    </div>
+
+    <!-- Form + Summary grid -->
+    <div class="checkout-grid" id="checkout-grid">
+
+      <!-- ── LEFT column ── -->
+      <div>
+
+        <!-- Contact info -->
+        <div class="co-card">
+          <p class="co-section-title">Моля, напишете вашето Име и Имейл отдолу</p>
+          <div class="co-divider-green"></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <input class="co-input" type="text"  id="co-name"    placeholder="Две Имена" required>
+            <input class="co-input" type="email" id="co-email"   placeholder="Имейл адрес" required>
+          </div>
+        </div>
+
+        <!-- Delivery info -->
+        <div class="co-card">
+          <p class="co-section-title">Моля, напишете Телефон, Адрес и Град за Доставка:</p>
+          <div class="co-divider-green"></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <input class="co-input" type="tel"  id="co-phone"   placeholder="Телефонен номер" required>
+            <input class="co-input" type="text" id="co-address" placeholder="Адрес" required>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <input class="co-input" type="text" id="co-city" placeholder="Град" required>
+              <input class="co-input" type="text" id="co-zip"  placeholder="Пощенски код (незадължително)">
+            </div>
+          </div>
+
+          <!-- Delivery method -->
+          <p class="co-section-title" style="margin-top:28px;">Изберете метод на доставка</p>
+          <div class="co-divider-green"></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+
+            <label class="co-radio-option active" id="label-econt" onclick="selectDelivery('econt')">
+              <div class="co-radio-dot active" id="dot-econt"><div class="dot-inner"></div></div>
+              <div style="flex:1;">
+                <div style="font-size:0.875rem;font-weight:600;color:#0a140d;line-height:1.4;">Доставка до офис на ЕКОНТ</div>
+                <div style="font-size:0.8125rem;color:#5a7a62;margin-top:2px;">Моля въведете ИМЕТО или АДРЕСА на офиса на ЕКОНТ в полето „Адрес" по-горе</div>
+              </div>
+              <div style="font-size:0.875rem;font-weight:700;color:#0a140d;white-space:nowrap;margin-left:8px;">3.10€</div>
+            </label>
+
+            <label class="co-radio-option" id="label-address" onclick="selectDelivery('address')">
+              <div class="co-radio-dot" id="dot-address"><div class="dot-inner"></div></div>
+              <div style="flex:1;font-size:0.875rem;font-weight:600;color:#0a140d;">Доставка до Ваш Адрес</div>
+              <div style="font-size:0.875rem;font-weight:700;color:#0a140d;white-space:nowrap;margin-left:8px;">4.00€</div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Payment method -->
+        <div class="co-card">
+          <p class="co-section-title">Наложен платеж</p>
+          <div class="co-divider-green"></div>
+          <div class="co-radio-option active" style="cursor:default;">
+            <div class="co-radio-dot active"><div class="dot-inner"></div></div>
+            <div style="font-size:0.875rem;font-weight:600;color:#0a140d;">Плащане при доставка (наложен платеж)</div>
+          </div>
+        </div>
+
+        <!-- Bump 1 -->
+        <div class="co-card" style="border:2px solid #e0e8e4;">
+          <h4 style="font-size:1rem;font-weight:900;color:#0a140d;text-transform:uppercase;line-height:1.3;margin-bottom:16px;">
+            ВЗЕМИ ВТОРА КНИГА С МИНУС 50% НАМАЛЕНИЕ<br>САМО ЗА 7.45€
+          </h4>
+          <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+            <img src="brand_assets/%D0%9A%D0%BE%D1%80%D0%B8%D1%86%D0%B0.png" alt="Втора книга"
+              style="width:64px;height:auto;border-radius:8px;object-fit:contain;flex-shrink:0;">
+            <div>
+              <div style="font-size:0.875rem;font-weight:700;color:#0a140d;margin-bottom:4px;">НАПРАВИ ПОДАРЪК НА ПРИЯТЕЛ</div>
+              <div style="font-size:0.8125rem;color:#5a7a62;">ВТОРА КНИГА ЗА УПРАЖНЕНИЯ</div>
+            </div>
+          </div>
+          <button type="button" class="bump-btn" id="bump1-btn" onclick="toggleBump(1)">
+            <span>+</span> Добави към поръчката
+          </button>
+        </div>
+
+        <!-- Bump 2 -->
+        <div class="co-card" style="border:2px solid #e0e8e4;position:relative;margin-bottom:0;">
+          <div style="position:absolute;top:-13px;right:20px;background:#e53e3e;color:#fff;font-size:0.75rem;font-weight:700;padding:5px 14px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">
+            ДОБАВИ СЕГА САМО ЗА 5.90€
+          </div>
+          <h4 style="font-size:1rem;font-weight:900;color:#0a140d;line-height:1.3;margin-top:8px;margin-bottom:16px;">
+            Добави и ръководството за сън само за 5.90€
+          </h4>
+          <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+            <img src="brand_assets/Bump.png" alt="Ръководство за сън"
+              style="width:64px;height:auto;border-radius:8px;object-fit:contain;flex-shrink:0;">
+            <div>
+              <div style="font-size:0.875rem;font-weight:700;color:#0a140d;margin-bottom:4px;">„7-те най-добри позиции за сън при дискова херния"</div>
+              <div style="font-size:0.8125rem;color:#5a7a62;line-height:1.5;">Открий най-щадящите пози за сън, които намаляват натиска върху дисковете и премахват сутрешната скованост. Кратко ръководство с ясни илюстрации, което можеш да приложиш още тази вечер.</div>
+            </div>
+          </div>
+          <button type="button" class="bump-btn" id="bump2-btn" onclick="toggleBump(2)">
+            <span>+</span> Добави към поръчката
+          </button>
+        </div>
+
+      </div><!-- end left -->
+
+      <!-- ── RIGHT column: Order Summary ── -->
+      <div style="position:sticky;top:84px;">
+        <div style="background:#fff;border-radius:20px;border:1.5px solid #e5ede8;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+
+          <h3 style="font-size:1.125rem;font-weight:800;color:#0a140d;margin-bottom:4px;">Order Summary</h3>
+          <div class="co-divider-green" style="margin-bottom:24px;"></div>
+
+          <!-- Fixed items -->
+          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">
+
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="brand_assets/%D0%91%D0%BE%D0%BD%D1%83%D1%81%20%231.webp" alt="Бонус 1"
+                style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.8125rem;font-weight:600;color:#0a140d;line-height:1.3;">PDF КНИГА: 15+ упражнения за мобилност</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:0.75rem;color:#9ab0a0;text-decoration:line-through;">7.66€</div>
+                <div style="font-size:0.8125rem;font-weight:700;color:#41a85f;">0.00€</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="brand_assets/%D0%91%D0%BE%D0%BD%D1%83%D1%81%20%232.webp" alt="Бонус 2"
+                style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.8125rem;font-weight:600;color:#0a140d;line-height:1.3;">PDF КНИГА: 20+ упражнения за заздравяване на корема и гръбначния стълб</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:0.75rem;color:#9ab0a0;text-decoration:line-through;">5.11€</div>
+                <div style="font-size:0.8125rem;font-weight:700;color:#41a85f;">0.00€</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="brand_assets/%D0%9A%D0%BE%D1%80%D0%B8%D1%86%D0%B0.png" alt="Книга"
+                style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.8125rem;font-weight:600;color:#0a140d;line-height:1.3;">БЕЗ Болка, БЕЗ Граници</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:0.8125rem;font-weight:700;color:#0a140d;">14.90€</div>
+              </div>
+            </div>
+
+            <!-- Bump 1 (hidden) -->
+            <div style="display:none;align-items:center;gap:12px;" id="bump1-summary">
+              <img src="brand_assets/%D0%9A%D0%BE%D1%80%D0%B8%D1%86%D0%B0.png" alt="Втора книга"
+                style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.8125rem;font-weight:600;color:#0a140d;line-height:1.3;">Втора книга „БЕЗ Болка, БЕЗ Граници"</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:0.8125rem;font-weight:700;color:#0a140d;">7.45€</div>
+              </div>
+            </div>
+
+            <!-- Bump 2 (hidden) -->
+            <div style="display:none;align-items:center;gap:12px;" id="bump2-summary">
+              <img src="brand_assets/Bump.png" alt="Ръководство за сън"
+                style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.8125rem;font-weight:600;color:#0a140d;line-height:1.3;">7-те най-добри позиции за сън при дискова херния</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:0.8125rem;font-weight:700;color:#0a140d;">5.90€</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="border-top:1px solid #e5ede8;margin-bottom:16px;"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:0.875rem;color:#5a7a62;">Междинна сума:</span>
+            <span style="font-size:0.875rem;font-weight:700;color:#0a140d;" id="summary-subtotal">14.90€</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <span style="font-size:0.875rem;color:#5a7a62;">Доставка:</span>
+            <span style="font-size:0.875rem;font-weight:700;color:#0a140d;" id="summary-shipping">3.10€</span>
+          </div>
+
+          <div style="border-top:1px solid #e5ede8;margin-bottom:16px;"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+            <span style="font-size:1rem;font-weight:700;color:#0a140d;">Общо:</span>
+            <span style="font-size:1.25rem;font-weight:900;color:#0a140d;" id="summary-total">18.00€</span>
+          </div>
+
+          <!-- Submit -->
+          <button type="button" onclick="submitOrder()"
+            style="width:100%;padding:17px 24px;background:#41a85f;color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;transition:opacity 0.2s;"
+            onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+            Завършете поръчката
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 13 4 10"/></svg>
+          </button>
+
+          <!-- Security -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin-top:20px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ab0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span style="font-size:0.75rem;color:#9ab0a0;">Сигурност с 256-битово Криптиране</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ab0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span style="font-size:0.75rem;color:#9ab0a0;">Данните Ви Са Гарантирано Защитени</span>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end right -->
+
+    </div><!-- end checkout-grid -->
+
+    <!-- Thank you message -->
+    <div id="thankyou-msg" style="display:none;text-align:center;padding:80px 24px;">
+      <div style="width:72px;height:72px;background:rgba(65,168,95,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#41a85f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 13 4 10"/></svg>
+      </div>
+      <h2 style="font-size:2rem;font-weight:900;color:#0a140d;margin-bottom:12px;">Благодаря за поръчката!</h2>
+      <p style="font-size:1.0625rem;color:#5a7a62;max-width:480px;margin:0 auto;line-height:1.6;">Ще се свържем с вас скоро за потвърждение и детайли около доставката. Очаквайте обаждане!</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section class="section-light" style="padding:96px 24px;" id="faq">
+  <div style="max-width:760px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <div style="display:inline-block;background:rgba(65,168,95,0.1);color:var(--green-dark);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px;border:1px solid rgba(65,168,95,0.2);">
+        Въпроси и отговори
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#0a140d;line-height:1.1;">
+        Често задавани въпроси
+      </h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+
+      <details class="faq-item" style="background:rgba(65,168,95,0.04);border-color:rgba(65,168,95,0.15);">
+        <summary style="color:#0a140d;">Книгата подходяща ли е за хора в напреднала възраст?</summary>
+        <div class="faq-answer" style="color:#4a5a4e;border-top-color:rgba(65,168,95,0.12);">
+          Книгата е подходяща за всеки човек, който страда от дископатия или дискова херния, независимо от неговата/нейната възраст.
+        </div>
+      </details>
+
+      <details class="faq-item" style="background:rgba(65,168,95,0.04);border-color:rgba(65,168,95,0.15);">
+        <summary style="color:#0a140d;">Кога ще получа електронните книги?</summary>
+        <div class="faq-answer" style="color:#4a5a4e;border-top-color:rgba(65,168,95,0.12);">
+          Ще получите електронните книги след като ЕКОНТ ни уведомят, че продукта е заплатен.
+        </div>
+      </details>
+
+      <details class="faq-item" style="background:rgba(65,168,95,0.04);border-color:rgba(65,168,95,0.15);">
+        <summary style="color:#0a140d;">Мога ли да върна книгата ако няма резултати?</summary>
+        <div class="faq-answer" style="color:#4a5a4e;border-top-color:rgba(65,168,95,0.12);">
+          Няма риск при закупуването на продукта. Имате 60-дневна гаранция.
+        </div>
+      </details>
+
+      <details class="faq-item" style="background:rgba(65,168,95,0.04);border-color:rgba(65,168,95,0.15);">
+        <summary style="color:#0a140d;">За колко време ще пристигне доставката?</summary>
+        <div class="faq-answer" style="color:#4a5a4e;border-top-color:rgba(65,168,95,0.12);">
+          Ще се свържем с вас по телефон или имейл за да потвърдим адреса за доставка и до 3 работни дни ще получите пратката.
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     GUARANTEE
+════════════════════════════════════════════ -->
+<section class="section-dark" style="padding:96px 24px;" id="guarantee">
+  <div style="max-width:680px;margin:0 auto;text-align:center;">
+
+    <div style="margin:0 auto 28px;width:140px;height:140px;display:flex;align-items:center;justify-content:center;">
+      <img src="brand_assets/guarantee.webp" alt="60-дневна гаранция за връщане на парите" style="width:140px;height:140px;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.4));" />
+    </div>
+
+    <div style="display:inline-block;background:rgba(65,168,95,0.12);color:var(--green);font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:20px;border:1px solid rgba(65,168,95,0.25);">
+      Нулев риск
+    </div>
+
+    <h2 style="font-size:clamp(2rem,4vw,2.75rem);font-weight:900;color:#fff;margin-bottom:20px;line-height:1.1;">
+      60-дневна гаранция за<br/>връщане на парите
+    </h2>
+
+    <p style="font-size:1.0625rem;line-height:1.7;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 44px;">
+      Ако след 60 дни не си доволен от резултатите — получаваш парите си обратно, без въпроси и без условия. Закупуването е напълно без риск.
+    </p>
+
+    <div style="display:inline-flex;align-items:center;gap:24px;background:rgba(65,168,95,0.07);border:1px solid rgba(65,168,95,0.2);border-radius:16px;padding:24px 40px;flex-wrap:wrap;justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--green);line-height:1;">60</div>
+        <div style="font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">дни</div>
+      </div>
+      <div style="width:1px;height:56px;background:rgba(65,168,95,0.2);"></div>
+      <div style="text-align:left;">
+        <div style="font-size:1.0625rem;font-weight:700;color:#fff;margin-bottom:6px;">Пълна гаранция</div>
+        <div style="font-size:0.9375rem;color:rgba(255,255,255,0.6);">Без въпроси. Без условия.<br/>Пълно възстановяване на сумата.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FINAL CTA
+════════════════════════════════════════════ -->
+<section class="section-light" style="position:relative;padding:112px 24px;overflow:hidden;" id="cta">
+
+  <div style="position:absolute;inset:0;pointer-events:none;">
+    <div style="position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(65,168,95,0.08) 0%,transparent 60%);"></div>
+  </div>
+
+  <div style="position:relative;z-index:2;max-width:680px;margin:0 auto;text-align:center;">
+
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(65,168,95,0.1);border:1px solid rgba(65,168,95,0.2);border-radius:999px;padding:6px 16px;margin-bottom:28px;">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;"></span>
+      <span style="font-size:0.8125rem;font-weight:500;color:var(--green-dark);letter-spacing:0.04em;text-transform:uppercase;">Естественият път</span>
+    </div>
+
+    <h2 style="font-size:clamp(2.25rem,5vw,3.75rem);font-weight:900;line-height:1.08;color:#0a140d;margin-bottom:20px;">
+      Времето е да поемеш<br/>контрол над болката
+    </h2>
+
+    <p style="font-size:1.125rem;line-height:1.7;color:#4a5a4e;margin-bottom:12px;">
+      Хиляди хора вече са го направили — без операция, без лекарства.
+    </p>
+    <p style="font-size:1rem;line-height:1.7;color:#7a9a80;margin-bottom:40px;">
+      Няма какво да губиш. Естественото решение е тук.
+    </p>
+
+    <!-- Urgency + Price -->
+    <div style="background:rgba(65,168,95,0.06);border:1px solid rgba(65,168,95,0.2);border-radius:12px;padding:18px 28px;margin-bottom:28px;display:inline-block;">
+      <div style="font-size:0.8125rem;color:#9ab0a0;text-decoration:line-through;margin-bottom:4px;">Обща стойност: 49.90 €</div>
+      <div style="display:flex;align-items:baseline;gap:10px;justify-content:center;">
+        <span style="font-family:'Playfair Display',serif;font-size:2.25rem;font-weight:900;color:var(--green-dark);line-height:1;">14.90 €</span>
+        <span style="font-size:0.875rem;color:#7a9a80;">(Спестяваш 35.00 €)</span>
+      </div>
+    </div>
+
+    <div style="display:block;">
+      <a href="#checkout" class="btn-primary" style="font-size:1.125rem;padding:18px 48px;">
+        КУПИ СЕГА — 14.90 €
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <!-- Guarantee -->
+    <div style="margin-top:24px;display:flex;align-items:center;justify-content:center;gap:10px;color:#4a5a4e;font-size:0.875rem;flex-wrap:wrap;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#41A85F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      🛡 60-дневна гаранция &nbsp;·&nbsp; Незабавен достъп &nbsp;·&nbsp; Сигурно плащане
+    </div>
+    <p style="margin-top:12px;font-size:0.8125rem;color:#9ab0a0;">Побързай! Офертата изтича скоро.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer style="background:#040907;border-top:1px solid rgba(65,168,95,0.08);padding:36px 24px;">
+  <div style="max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:-0.02em;">
+      Без болка. Без граници.
+    </span>
+    <span style="font-size:0.8125rem;color:rgba(255,255,255,0.3);">
+      © 2026 · Всички права запазени
+    </span>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO SHADER — WebGL animated background
+════════════════════════════════════════════ -->
+<script>
+(function () {
+  const canvas = document.getElementById('hero-shader');
+  if (!canvas) return;
+
+  const gl = canvas.getContext('webgl2');
+  if (!gl) { canvas.style.display = 'none'; return; }
+
+  /* ── Shaders ── */
+  const vertSrc = `#version 300 es
+precision highp float;
+in vec4 position;
+void main(){gl_Position=position;}`;
+
+  const fragSrc = `#version 300 es
+precision highp float;
+out vec4 O;
+uniform vec2 resolution;
+uniform float time;
+#define FC gl_FragCoord.xy
+#define T time
+#define R resolution
+#define MN min(R.x,R.y)
+
+float rnd(vec2 p){
+  p=fract(p*vec2(12.9898,78.233));
+  p+=dot(p,p+34.56);
+  return fract(p.x*p.y);
+}
+float noise(in vec2 p){
+  vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+  float a=rnd(i),b=rnd(i+vec2(1,0)),c=rnd(i+vec2(0,1)),d=rnd(i+1.);
+  return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);
+}
+float fbm(vec2 p){
+  float t=.0,a=1.;mat2 m=mat2(1.,-.5,.2,1.2);
+  for(int i=0;i<5;i++){t+=a*noise(p);p*=2.*m;a*=.5;}
+  return t;
+}
+float clouds(vec2 p){
+  float d=1.,t=.0;
+  for(float i=.0;i<3.;i++){
+    float a=d*fbm(i*10.+p.x*.2+.2*(1.+i)*p.y+d+i*i+p);
+    t=mix(t,d,a);d=a;p*=2./(i+1.);
+  }
+  return t;
+}
+void main(void){
+  vec2 uv=(FC-.5*R)/MN,st=uv*vec2(2,1);
+  vec3 col=vec3(0);
+  float bg=clouds(vec2(st.x+T*.5,-st.y));
+  uv*=1.-.3*(sin(T*.2)*.5+.5);
+  for(float i=1.;i<12.;i++){
+    uv+=.1*cos(i*vec2(.1+.01*i,.8)+i*i+T*.5+.1*uv.x);
+    vec2 p=uv;
+    float d=length(p);
+    /* green-dominant glow: G channel multiplier kept small so cos≈1 */
+    col+=.00125/d*(cos(sin(i)*vec3(3.1,.35,4.6))+1.);
+    float b=noise(i+p+bg*1.731);
+    col+=.002*b/length(max(p,vec2(b*p.x*.02,p.y)));
+    /* dark green atmosphere */
+    col=mix(col,vec3(bg*.03,bg*.18,bg*.05),d);
+  }
+  O=vec4(col,1);
+}`;
+
+  /* ── Compile & link ── */
+  function makeShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, makeShader(gl.VERTEX_SHADER, vertSrc));
+  gl.attachShader(prog, makeShader(gl.FRAGMENT_SHADER, fragSrc));
+  gl.linkProgram(prog);
+
+  /* ── Geometry (full-screen quad) ── */
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,1,-1,-1,1,1,1,-1]), gl.STATIC_DRAW);
+  const posLoc = gl.getAttribLocation(prog, 'position');
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes  = gl.getUniformLocation(prog, 'resolution');
+  const uTime = gl.getUniformLocation(prog, 'time');
+
+  /* ── Resize to match section ── */
+  function resize() {
+    const dpr  = Math.max(1, 0.5 * window.devicePixelRatio);
+    const rect = canvas.getBoundingClientRect();
+    canvas.width  = rect.width  * dpr;
+    canvas.height = rect.height * dpr;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ── Render loop ── */
+  function loop(now) {
+    gl.useProgram(prog);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, now * 1e-3);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+// ── Checkout logic ──
+const CO = {
+  BOOK:    14.90,
+  ECONT:   3.10,
+  ADDRESS: 4.00,
+  BUMP1:   7.45,
+  BUMP2:   5.90,
+};
+let bump1 = false, bump2 = false, shipping = CO.ECONT;
+
+function selectDelivery(mode) {
+  const isEcont = mode === 'econt';
+  shipping = isEcont ? CO.ECONT : CO.ADDRESS;
+
+  document.getElementById('label-econt').classList.toggle('active', isEcont);
+  document.getElementById('label-address').classList.toggle('active', !isEcont);
+  document.getElementById('dot-econt').classList.toggle('active', isEcont);
+  document.getElementById('dot-address').classList.toggle('active', !isEcont);
+
+  updateTotals();
+}
+
+function toggleBump(n) {
+  if (n === 1) bump1 = !bump1; else bump2 = !bump2;
+  const active = n === 1 ? bump1 : bump2;
+  const btn = document.getElementById('bump' + n + '-btn');
+  const row = document.getElementById('bump' + n + '-summary');
+
+  btn.classList.toggle('added', active);
+  btn.innerHTML = active
+    ? '<span>&#10003;</span> Добавено'
+    : '<span>+</span> Добави към поръчката';
+  row.style.display = active ? 'flex' : 'none';
+
+  updateTotals();
+}
+
+function updateTotals() {
+  let sub = CO.BOOK + (bump1 ? CO.BUMP1 : 0) + (bump2 ? CO.BUMP2 : 0);
+  document.getElementById('summary-subtotal').textContent = sub.toFixed(2) + '€';
+  document.getElementById('summary-shipping').textContent = shipping.toFixed(2) + '€';
+  document.getElementById('summary-total').textContent   = (sub + shipping).toFixed(2) + '€';
+}
+
+function submitOrder() {
+  const fields = ['co-name','co-email','co-phone','co-address','co-city'];
+  const empty  = fields.some(id => !document.getElementById(id).value.trim());
+  if (empty) {
+    alert('Моля, попълнете всички полета.');
+    return;
+  }
+  window.location.href = 'thank-you.html';
+}
+</script>
+
+</body>
+</html>
