@@ -1854,7 +1854,12 @@ ${bump1 ? '  ✓ Бонус: Мобилизиращи упражнения (PDF)
 
     const data = await res.json();
     if (data.success) {
-      window.location.href = 'thank-you.html';
+      sessionStorage.setItem('orderData', JSON.stringify({
+        name,
+        email,
+        summary: orderSummary,
+      }));
+      window.location.href = 'upsell.html';
     } else {
       alert('Грешка при изпращане. Моля опитайте отново.');
       btn.disabled = false;
