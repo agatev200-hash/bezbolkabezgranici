@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Физиотерапевти установиха: Ето защо болката от дискова херния се връща</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a3a2a;
+      --green-mid:   #2d6a4f;
+      --green-light: #52b788;
+      --cream:       #f8f6f1;
+      --warm-white:  #fdfcf9;
+      --text:        #1c1c1c;
+      --muted:       #5a5a5a;
+      --border:      #e0ddd5;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 18px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--green-dark);
+      color: #c8e6c9;
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 8px 20px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--warm-white);
+      border-bottom: 3px solid var(--green-dark);
+      padding: 36px 20px 30px;
+      text-align: center;
+    }
+
+    .pub-label {
+      display: inline-block;
+      font-family: 'Arial', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--green-dark);
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .subheadline {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 640px;
+      margin: 0 auto 22px;
+    }
+
+    .meta {
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Main content ── */
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 50px 20px 80px;
+    }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 54px;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+      padding-top: 50px;
+    }
+
+    h2 {
+      font-size: clamp(19px, 2.8vw, 26px);
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Images ── */
+    .article-img {
+      width: 100%;
+      border-radius: 6px;
+      margin: 28px 0;
+      display: block;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    .img-caption {
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+      margin-top: -20px;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    /* ── Pull quote / testimonial ── */
+    blockquote {
+      border-left: 4px solid var(--green-light);
+      margin: 28px 0;
+      padding: 16px 24px;
+      background: var(--warm-white);
+      border-radius: 0 4px 4px 0;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* ── Phase boxes (Как работи методът) ── */
+    .phase-block {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green-mid);
+      border-radius: 0 6px 6px 0;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+
+    .phase-block strong {
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .phase-block p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* ── What you get list ── */
+    .offer-item {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+
+    .offer-item strong {
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .offer-item p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* ── Guarantee badge ── */
+    .guarantee {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #edf7ef;
+      border: 1px solid #a8d5b5;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 28px 0;
+    }
+
+    .guarantee-icon {
+      font-size: 36px;
+      flex-shrink: 0;
+    }
+
+    .guarantee p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--green-dark);
+    }
+
+    .guarantee strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    /* ── CTA ── */
+    .cta-block {
+      background: var(--green-dark);
+      border-radius: 8px;
+      padding: 36px 32px;
+      text-align: center;
+      margin: 36px 0;
+    }
+
+    .cta-block .cta-headline {
+      color: #c8e6c9;
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .cta-block h3 {
+      color: #fff;
+      font-size: clamp(18px, 2.5vw, 24px);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .cta-block .price-note {
+      color: #a5d6a7;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--green-light);
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #40916c; }
+
+    .scarcity {
+      color: #ffcc80;
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    /* ── Warning section ── */
+    .warning-section {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-left: 5px solid #f9a825;
+      border-radius: 0 6px 6px 0;
+      padding: 24px 28px;
+      margin-top: 20px;
+    }
+
+    .warning-section h2 {
+      color: #5d4037;
+    }
+
+    .warning-section p {
+      color: #5d4037;
+    }
+
+    /* ── Divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--green-dark);
+      color: #6abf8a;
+      font-family: 'Arial', sans-serif;
+      font-size: 12px;
+      text-align: center;
+      padding: 24px 20px;
+      letter-spacing: 0.04em;
+    }
+
+    footer a { color: #a5d6a7; }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      body { font-size: 16px; line-height: 1.7; }
+
+      header { padding: 24px 16px 20px; }
+      h1 { font-size: 22px; }
+      .subheadline { font-size: 15px; }
+
+      .wrap { padding: 32px 16px 60px; }
+
+      section { margin-bottom: 36px; }
+      section + section { padding-top: 34px; }
+
+      h2 { font-size: 19px; }
+
+      blockquote { padding: 12px 16px; font-size: 15px; }
+
+      .phase-block { padding: 14px 16px; }
+      .phase-block p { font-size: 15px; }
+
+      .offer-item { padding: 16px 16px; }
+      .offer-item strong { font-size: 15px; }
+      .offer-item p { font-size: 14px; }
+
+      .guarantee {
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+        text-align: center;
+      }
+      .guarantee-icon { font-size: 30px; }
+      .guarantee strong { font-size: 16px; }
+      .guarantee p { font-size: 14px; }
+
+      .cta-block { padding: 24px 16px; }
+      .cta-block h3 { font-size: 18px; }
+      .cta-block .price-note { font-size: 14px; margin-bottom: 18px; }
+
+      .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 15px;
+        padding: 15px 20px;
+      }
+
+      .warning-section { padding: 18px 16px; }
+      .warning-section h2 { font-size: 18px; }
+
+      .img-caption { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">ЗДРАВНА ИНФОРМАЦИЯ · bezbolkabezgranici.com · Рекламна статия</div>
+
+<!-- Header -->
+<header>
+  <div class="pub-label">Здравна рубрика · Рехабилитация &amp; Движение</div>
+  <h1>Физиотерапевти установиха: Ето защо болката от дискова херния се връща — и как да спрете цикъла</h1>
+  <p class="subheadline">Над 1000 хора вече използват този метод с упражнения, за да си върнат живота при дискова херния — без операция, без хапчета</p>
+  <div class="meta">16 Април 2026 &nbsp;·&nbsp; 7 минути четене</div>
+</header>
+
+<!-- Main content -->
+<div class="wrap">
+
+  <!-- Section 1 -->
+  <section>
+    <h2>Болката не е проблемът. Последователността е.</h2>
+    <p>Ако живеете с дискова херния, вероятно сте пробвали повечето решения — хапчета, болкоуспокояващи, физиотерапия, масажи, случайни упражнения от YouTube. Правили сте го. Не сте усетили трайна разлика. Спрели сте.</p>
+    <p>И не е ваша грешката.</p>
+    <p>Проблемът не е в самите решения — а в това, че нито едно от тях не адресира причината. Болката се връща, защото мускулите около гръбначния стълб остават слаби и неподготвени. Без правилна последователност на възстановяване, дискът продължава да поема натоварване, което не е предназначен да носи.</p>
+    <img class="article-img" src="advertorial/images/back_pain_man.jpg" alt="Човек с болки в кръста">
+  </section>
+
+  <!-- Section 2 -->
+  <section>
+    <h2>Ето защо повечето лечения не помагат</h2>
+    <p>Хапчетата потискат болката — но не лекуват причината. Почивката дава временно облекчение — но след като се върнете към нормален ритъм, болката се връща. Масажите разтоварват мускулите — но без укрепване, ефектът трае дни, не месеци.</p>
+    <p>Дори физиотерапията, когато е без ясна структура, дава непоследователни резултати. Проблемът не е в лечението — а в липсата на система, която да адресира причината, а не симптома.</p>
+    <p>Тялото се нуждае от правилна последователност: първо да се успокои зоната, после да се стабилизира, после да се укрепи. Когато тези стъпки липсват или са разбъркани — тялото не се възстановява.</p>
+    <img class="article-img" src="advertorial/images/failed_treatments_flatlay.jpg" alt="Неуспешни лечения — хапчета, масаж, случайни упражнения">
+  </section>
+
+  <!-- Section 3 -->
+  <section>
+    <h2>Какво всъщност се случва с гръбначния стълб при херния</h2>
+    <p>Дисковата херния означава, че мекото ядро на диска е избутало навън и натиска нерв. Резултатът е болка — понякога остра, понякога тъпа, понякога с изтръпване по крака.</p>
+    <p>Но болката е симптом, не причина. Причината обикновено е комбинация от слаби стабилизиращи мускули и нарушен двигателен контрол. Когато тези мускули не вършат работата си, дискът поема натоварването, което не е предназначен да носи.</p>
+    <p>Именно затова болкоуспокояващите и почивката дават временен ефект — те потискат симптома, но не адресират причината.</p>
+    <img class="article-img" src="advertorial/images/spine_anatomy.jpg" alt="Анатомична илюстрация на гръбначен стълб с дискова херния">
+    <p class="img-caption">Дискова херния при L4–L5: херниралото ядро натиска нервния корен</p>
+  </section>
+
+  <!-- Section 4 -->
+  <section>
+    <h2>Структуриран метод, който помага</h2>
+    <p>Методът Активните Зони е изграден точно на тази основа — три ясни фази, наредени в правилната последователност, с инструкции и илюстрации за всяко движение.</p>
+    <p>Не е нужно да търсите и сравнявате източници. Не е нужно да се питате кое е безопасно за вашия случай. Активните Зони събира всичко на едно място, така че тялото да може да се възстановява системно, а не на случаен принцип.</p>
+    <img class="article-img" src="advertorial/images/old_adv_image_10.jpg" alt="Книгата БЕЗ Болка, БЕЗ Граници">
+  </section>
+
+  <!-- Section 5 -->
+  <section>
+    <h2>Как работи методът Активните Зони</h2>
+
+    <div class="phase-block">
+      <strong>Загряване</strong>
+      <p>Леки движения за загряване и намаляване на острата болка и мускулните спазми. Подходящи дори при силен дискомфорт. Това е фазата, която повечето "решения" пропускат изцяло и именно затова резултатите им са непоследователни.</p>
+    </div>
+
+    <div class="phase-block">
+      <strong>Основна част</strong>
+      <p>Упражнения за дълбоките мускули около гръбначния стълб — тези, които "поддържат" диска на правилното място. Целта е да се заздрави зоната около гръбначния стълб, които от своя страна да стабилизират всички дискове.</p>
+    </div>
+
+    <div class="phase-block">
+      <strong>Възстановяване</strong>
+      <p>По-бавни и дълбоки движения с цел възстановяване от основната част. Повечето са пряко свързани с разтягане и мобилност, тъй като тези упражнения увеличават обема на движение и помагат за отпускането на вече натоварените мускули.</p>
+    </div>
+  </section>
+
+  <!-- Section 6 -->
+  <section>
+    <h2>Над 1000 души вече използват Метода на Активните Зони</h2>
+    <p>Хора с дискова херния от различни стадии — хронична болка, остро обостряне, след препоръка от лекар за консервативно лечение.</p>
+
+    <blockquote>"Пробвал съм всичко — физиотерапия, хапчета, масажи. Тази книга е единственото нещо, което ми помогна да се върна към нормален живот."</blockquote>
+    <blockquote>"Страхувах се да правя упражнения заради херниятa. Инструкциите са толкова ясни, че за пръв път се чувствам сигурен в движенията."</blockquote>
+    <blockquote>"Мислех, че операцията е единственото решение. След 6 седмици с програмата болката намаля значително и лекарят ми каза, че операция при настоящите ми симптоми не е необходима."</blockquote>
+
+    <img class="article-img" src="advertorial/images/lifestyle_woman.jpg" alt="Жена активна в ежедневието — без болка, с усмивка">
+  </section>
+
+  <!-- Section 7 — What you get -->
+  <section>
+    <h2>Какво получавате</h2>
+    <p>Всичко, от което се нуждаете, за да започнете методът Активните Зони — събрано на едно място.</p>
+
+    <div class="offer-item">
+      <strong>Основна книга с упражнения за дискова херния</strong>
+      <p>Пълната трифазна програма: Загряване, Основна част и Възстановяване. Всяко упражнение е придружено с ясна илюстрация, инструкции за изпълнение и QR код, който може да сканирате и да видите видео на упражнението.</p>
+    </div>
+
+    <div class="offer-item">
+      <strong>Бонус 1 — PDF книжка: 15+ упражнения за мобилност</strong>
+      <p>Допълнителни движения за подобряване на обхвата на движение и намаляване на сковаността — особено полезни в периоди на обостряне на болката.</p>
+    </div>
+
+    <div class="offer-item">
+      <strong>Бонус 2 — PDF книжка: 20+ упражнения за корема и гръбначния стълб</strong>
+      <p>Укрепващи упражнения за изграждане на стабилна "мускулна основа" около гръбначния стълб и корема — дългосрочната защита срещу повторна херния.</p>
+    </div>
+
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <div>
+        <strong>60-дневна гаранция за резултат</strong>
+        <p>Ако след 60 дни не сте доволни от резултатите — получавате парите си обратно, без въпроси и без обяснения. Рискът е изцяло наш.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8 — Special offer -->
+  <section>
+    <h2>Специална оферта — Ограничено количество</h2>
+    <p>В момента книгата е достъпна с <strong>50% намаление</strong>.</p>
+    <p>Когато наличното количество свърши, цената се връща към нормалната. Не е краен срок за ефект — количеството е реално ограничено.</p>
+    <p><strong>Остават под 200 копия.</strong></p>
+
+    <img class="article-img" src="advertorial/images/old_adv_special_offer.jpg" alt="Специална оферта — Книгата и бонус PDF-и">
+
+    <div class="cta-block">
+      <div class="cta-headline">Специална оферта · Ограничено количество</div>
+      <h3>Вземете книгата с 50% намаление</h3>
+      <p class="price-note">Включва двата бонуса и 60-дневна гаранция за резултат</p>
+      <a class="btn" href="index.html">→ Провери наличността и вземи отстъпката</a>
+      <p class="scarcity">⚠ Остават под 200 копия на тази цена</p>
+    </div>
+  </section>
+
+  <!-- Section 9 — Warning -->
+  <section>
+    <div class="warning-section">
+      <h2>Последно предупреждение</h2>
+      <p>Болката от дискова херния не изчезва сама. С времето — без правилна рехабилитация — мускулите около гръбначния стълб отслабват допълнително, а дискът поема все повече натоварване. Това, което днес е управляема болка, утре може да стане причина за хирургична консултация.</p>
+      <p>Над 1000 души избраха да действат, вместо да изчакват. Книгата е тук. Отстъпката е активна. Количеството е ограничено на тази цена.</p>
+      <p><strong>Единственото, което стои между вас и началото, е едно решение.</strong></p>
+    </div>
+
+    <div class="cta-block" style="margin-top: 28px;">
+      <a class="btn" href="index.html">→ Провери наличността и вземи отстъпката</a>
+    </div>
+  </section>
+
+</div><!-- /.wrap -->
+
+<footer>
+  &copy; 2026 bezbolkabezgranici.com &nbsp;·&nbsp; Рекламна статия &nbsp;·&nbsp;
+  <a href="https://bezbolkabezgranici.com">bezbolkabezgranici.com</a>
+</footer>
+
+</body>
+</html>
